@@ -1,0 +1,212 @@
+﻿
+@inherits LayoutComponentBase
+@inject DeomAB_App1.Services.TitleBarService TitleBarService
+<MudThemeProvider Theme="@_theme" IsDarkMode="_isDarkMode" />
+<MudPopoverProvider />
+<MudDialogProvider />
+<MudSnackbarProvider />
+<MudLayout>
+    <MudAppBar Elevation="1" Dense="true">
+        <MudIconButton Icon="@Icons.Material.Filled.Menu" Color="Color.Inherit" Edge="Edge.Start" OnClick="@((e) => DrawerToggle())" />
+        <MudText Typo="Typo.h5" Class="ml-3">Application</MudText>
+        <MudSpacer />
+        <MudIconButton Icon="@(DarkLightModeButtonIcon)" Color="Color.Inherit" OnClick="@DarkModeToggle" />
+        <MudIconButton Icon="@Icons.Material.Filled.MoreVert" Color="Color.Inherit" Edge="Edge.End" />
+    </MudAppBar>
+    <MudDrawer id="nav-drawer" @bind-Open="_drawerOpen" ClipMode="DrawerClipMode.Always" Elevation="2">
+        <NavMenu />
+    </MudDrawer>
+    <MudMainContent Class="pt-16 pa-4">
+        @Body
+    </MudMainContent>
+</MudLayout>
+
+
+<div id="blazor-error-ui" data-nosnippet>
+    出现了意料之外的错误
+    <a href="." class="reload">重新加载</a>
+    <span class="dismiss">🗙</span>
+</div>
+
+@code {
+    private bool _drawerOpen = true;
+    private bool _isDarkMode = true;
+    private MudTheme? _theme = null;
+
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+
+        _theme = new()
+        {
+            PaletteLight = _lightPalette,
+            PaletteDark = _darkPalette,
+            LayoutProperties = new LayoutProperties()
+        };
+
+        // 应用初始原生标题栏颜色以匹配主题
+        var initCaption = _isDarkMode ? "#1c1c1c" : "#deecf7";
+        TitleBarService?.ApplyTheme(_isDarkMode, initCaption);
+    }
+
+    private void DrawerToggle()
+    {
+        _drawerOpen = !_drawerOpen;
+    }
+
+    private void DarkModeToggle()
+    {
+        _isDarkMode = !_isDarkMode;
+
+        // 更新本机标题栏颜色以匹配新主题
+        var caption = _isDarkMode ? "#1c1c1c" : "#deecf7";
+        TitleBarService?.ApplyTheme(_isDarkMode, caption);
+    }
+
+    //浅色
+    private readonly PaletteLight _lightPalette = new()
+    {
+
+        Black = "#110e2d",
+        // 标题栏文字及图标颜色
+        AppbarText = "#424242",
+        //标题栏背景色
+        AppbarBackground = "rgba(222, 236, 247,0.8)",
+        //导航栏背景色
+        DrawerBackground = "#e0f0f6",
+        // 主体内容背景颜色
+        Background = "#f1f5f9",
+        //表格类内容颜色
+        Surface = "#e5f0f8",
+
+        GrayLight = "#e8e8e8",
+        GrayLighter = "#f9f9f9",
+    };
+    //深色
+    private readonly PaletteDark _darkPalette = new()
+    {
+        // 可选择类型颜色
+        Primary = "#7e6fff",
+        //表格类内容颜色
+        Surface = "#262a30",
+        // 主体内容背景颜色
+        Background = "#24262a",
+       
+        BackgroundGray = "#151521",
+        // 标题栏文字及图标颜色
+        AppbarText = "#92929f",
+        //标题栏背景色
+        AppbarBackground = "rgba(28,28,28,0.9)",
+        //导航栏背景色
+        DrawerBackground = "#21252b",
+        ActionDefault = "#74718e",
+        ActionDisabled = "#9999994d",
+        ActionDisabledBackground = "#605f6d4d",
+        TextPrimary = "#b2b0bf",
+        TextSecondary = "#92929f",
+        TextDisabled = "#ffffff33",
+        DrawerIcon = "#92929f",
+        DrawerText = "#92929f",
+        GrayLight = "#2a2833",
+        GrayLighter = "#1e1e2d",
+        Info = "#4a86ff",
+        Success = "#3dcb6c",
+        Warning = "#ffb545",
+        Error = "#ff3f5f",
+        LinesDefault = "#33323e",
+        TableLines = "#33323e",
+        Divider = "#292838",
+        OverlayLight = "#1e1e2d80",
+    };
+
+    public string DarkLightModeButtonIcon => _isDarkMode switch
+    {
+        true => Icons.Material.Rounded.AutoMode,
+        false => Icons.Material.Outlined.DarkMode,
+    };
+}
+
+<script>
+(function(){
+try{
+    document.addEventListener('dragstart', function(e){
+        var el = e.target && e.target.nodeType === 1 ? e.target : (e.target && e.target.parentElement ? e.target.parentElement : null);
+        var isInsideMud = el && el.closest && el.closest('.mud-dropzone, .mud-drop-zone, .mud-drop-container, [data-mud-dropzone], [data-mud-drop-container]');
+        var tag = el && el.tagName ? el.tagName.toLowerCase() : '';
+
+        // Block images and links dragging unless it's coming from inside a MudDropZone AND from a draggable/item element
+        if (tag === 'img' || tag === 'a') {
+            if (!isInsideMud) { e.preventDefault(); return; }
+            if ((el.draggable || (el.getAttribute && el.getAttribute('draggable') === 'true')) || (el.closest && (el.closest('.mud-paper') || el.closest('.mud-item') || el.closest('[draggable]')))) {
+                return; // allow when coming from item element inside MudDrop
+            }
+            e.preventDefault(); return;
+        }
+
+        // If element is explicitly draggable, only allow when inside MudDrop
+        if ((el && el.draggable) || (el && el.getAttribute && el.getAttribute('draggable') === 'true')) {
+            if (isInsideMud) return; e.preventDefault(); return;
+        }
+
+        // For other elements: allow only when drag starts from inside MudDrop and from an item element (mud-paper or draggable)
+        if (isInsideMud) {
+            if (el && el.closest && (el.closest('.mud-paper') || el.closest('.mud-item') || el.closest('[draggable]'))) {
+                return;
+            }
+            e.preventDefault(); return;
+        }
+
+        // Default: prevent dragging
+        e.preventDefault();
+    }, true);
+    document.addEventListener('auxclick', function(e){ if (e.button === 1) e.preventDefault(); }, true);
+    // Preserve original window.open but block navigation to external origins
+    (function(){
+        try{
+            var _origOpen = window.open;
+            window.open = function(url, target, features){
+                try{
+                    if (!url) return _origOpen.apply(this, arguments);
+                    var u = new URL(url, location.href);
+                    // Allow opening external origins (do not block) — log for visibility
+                    if (u.origin !== location.origin) { console.info('Allowing window.open to external origin', url); }
+                }catch(ex){ /* if URL parsing fails, fall through to original */ }
+                return _origOpen.apply(this, arguments);
+            };
+        }catch(ex){ }
+    })();
+    document.addEventListener('click', function (e) {
+        var el = e.target;
+        var a = el.closest ? el.closest('a') : null;
+        if (a && a.target === '_blank') {
+            try{
+                var u = new URL(a.href, location.href);
+                // Allow links that open in a new tab/window even if external
+                return; // allow default behavior
+            }catch(ex){
+                return; // allow when parsing fails
+            }
+        }
+        if (a && a.target === '_self') {
+            // allow normal same-window navigation
+            return;
+        }
+        if (a) {
+            try{
+                var u = new URL(a.href, location.href);
+                if (u.origin !== location.origin) {
+                    // For external links opened without _blank, allow default (so browser can navigate)
+                    return;
+                }
+            }catch(ex){
+                return; // allow if URL parsing fails
+            }
+        }
+        // For other clicks, original behavior remains
+    }, true);
+} catch (ex) {
+    console.warn('Prevent external window script failed', ex);
+}
+})();
+</script>
+

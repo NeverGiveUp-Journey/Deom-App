@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Razor">
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net10.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<ApplicationIcon>Testfavicon.ico</ApplicationIcon>
+	</PropertyGroup>
+	<ItemGroup>
+	  <Content Remove="wwwroot\imgs\TokenBrandedJuld.png" />
+	</ItemGroup>
+	<ItemGroup>
+	  <Content Include="Testfavicon.ico" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<FrameworkReference Include="Microsoft.AspNetCore.App" />
+		<None Include="wwwroot\imgs\TokenBrandedJuld.png" />
+		<PackageReference Include="CheapAvaloniaBlazor" Version="2.1.1" />
+	</ItemGroup>
+</Project>

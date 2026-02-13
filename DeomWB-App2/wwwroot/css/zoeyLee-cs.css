@@ -1,0 +1,146 @@
+﻿
+
+
+/*动态效果加载1*/
+.zy-loader {
+    width: 100vw;
+    height: 100vh;
+    border: 0px solid mistyrose;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#zy-ld1 {
+    display: flex;
+    flex-direction: row;
+}
+
+    #zy-ld1 div {
+        height: 200px;
+        width: 60px;
+        background: #FE4A49;
+        margin: 6px;
+        border-radius: 25px;
+    }
+
+        #zy-ld1 div:nth-child(1) {
+            animation: zy-ld1 1s ease-in-out infinite 0s;
+        }
+
+        #zy-ld1 div:nth-child(2) {
+            animation: zy-ld1 1s ease-in-out infinite 0.1s;
+        }
+
+        #zy-ld1 div:nth-child(3) {
+            animation: zy-ld1 1s ease-in-out infinite 0.2s;
+        }
+
+        #zy-ld1 div:nth-child(4) {
+            animation: zy-ld1 1s ease-in-out infinite 0.3s;
+        }
+
+        #zy-ld1 div:nth-child(5) {
+            animation: zy-ld1 1s ease-in-out infinite 0.4s;
+        }
+
+        #zy-ld1 div:nth-child(6) {
+            animation: zy-ld1 1s ease-in-out infinite 0.5s;
+        }
+
+        #zy-ld1 div:nth-child(7) {
+            animation: zy-ld1 1s ease-in-out infinite 0.6s;
+        }
+
+@keyframes zy-ld1 {
+    0% {
+        transform: scaleY(1);
+        background: #FED766;
+    }
+
+    25% {
+        background: #009FB7;
+    }
+
+    50% {
+        transform: scaleY(2);
+        background: #59CD90;
+    }
+
+    75% {
+        background: #FE4A49;
+    }
+
+    100% {
+        transform: scaleY(1);
+        background: #D91E36;
+    }
+}
+
+
+/*添加动态效果加载1*/
+/*  
+    <div class="zy-loader">
+            <div id="zy-ld1">
+                <div>
+                </div>
+                <div>
+                </div>
+                <div>
+                </div>
+                <div>
+                </div>
+                <div>
+                </div>
+                <div>
+                </div>
+                <div>
+                </div>
+            </div>
+        </div>
+*/
+
+/*圆角上下间距2%*/
+.zy-rounded-drawer {
+    top: 2%;
+    bottom: 2%;
+    border-radius: 20px !important;
+    height: 96vh !important;
+}
+
+
+/*四边圆角*/
+.zy-rounded-around {
+    border-radius: 16px !important;
+}
+
+/*上圆角*/
+.zy-rounded-half {
+    border-top-left-radius: 10px !important;
+    border-top-right-radius: 10px !important;
+    border-bottom-left-radius: 0px !important;
+    border-bottom-right-radius: 0px !important;
+}
+
+/*下圆角*/
+.zy-rounded-half-bottom {
+    border-bottom-left-radius: 10px !important;
+    border-bottom-right-radius: 10px !important;
+    border-top-left-radius: 0px !important;
+    border-top-right-radius: 0px !important;
+}
+/*左圆角*/
+.zy-rounded-half-left {
+    border-top-left-radius: 6px !important;
+    border-bottom-left-radius: 6px !important;
+    border-top-right-radius: 0px !important;
+    border-bottom-right-radius: 0px !important;
+}
+/*右圆角*/
+.zy-rounded-half-right {
+    border-top-right-radius: 6px !important;
+    border-bottom-right-radius: 6px !important;
+    border-top-left-radius: 0px !important;
+    border-bottom-left-radius: 0px !important;
+}

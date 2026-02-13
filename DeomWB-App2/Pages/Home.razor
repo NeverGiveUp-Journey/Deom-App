@@ -1,0 +1,59 @@
+﻿@page "/"
+
+<PageTitle>首页</PageTitle>
+
+<MudText Typo="Typo.h3" GutterBottom="true">你好，世界！</MudText>
+<MudText Class="mb-8">欢迎来到你的新应用程序，由Mud ExpressRoute和。NET 10模板！</MudText>
+
+<MudAlert Severity="Severity.Info"  ContentAlignment="HorizontalAlignment.Start">
+   您可以在我们的网站上找到文档和示例，网址如下：
+    <MudLink  Href="https://mudblazor.com" Target="_blank" Typo="Typo.body2" Color="Color.Primary">
+        <b>www.mudblazor.com</b>
+    </MudLink>
+</MudAlert>
+
+<br />
+<MudText Typo="Typo.h5" GutterBottom="true">此模板中的交互性</MudText>
+<br />
+<MudText Typo="Typo.body2">
+    当您选择“全球”互动位置时， <br />
+    渲染模式在App.razor中定义，因此适用于所有子组件。<br />
+    在这种情况下，提供者在主布局中全局设置。<br />
+    <br />
+   另一方面，如果你选择“每页/组件”交互位置，<br />
+    有必要包括 <br />
+    <br />
+    &lt;泥浆波波弗供应商 /&gt; <br />
+    &lt;泥浆对话框提供程序 /&gt; <br />
+    &lt;泥小吃店供应商 /&gt; <br />
+    <br />
+   每个交互式页面上的组件。<br />
+    <br />
+    如果未为页面指定渲染模式，则默认为服务器端渲染（SSR）,<br />
+   与此页面类似。而Mud Async允许页面在SSR中呈现,<br />
+   请注意，按钮和下拉菜单等交互功能将无法使用。
+</MudText>
+
+<br />
+<MudText Typo="Typo.h5" GutterBottom="true">的发布带来的新功能。.net10</MudText>
+<br />
+
+<MudText Typo="Typo.h6" GutterBottom="true">Prerendering</MudText>
+<MudText Typo="Typo.body2" GutterBottom="true">
+    如果您正在探索的功能。NET 10的Async，<br/>您可能会惊喜地发现，无论选择何种呈现模式，每个页面都会在服务器上预先呈现。<br/>。<br/><br/>
+这意味着，即使选择wasm（Web Assembly）呈现模式，您也需要在服务器上注入所有必要的服务。<br/><br/>
+这种预渲染功能对于确保Web组装模式快速响应至关重要，尤其是在初始页面加载时间方面。<br/><br/>
+有关如何检测预渲染和利用渲染上下文的更多信息，可以参考以下链接：
+    <MudLink Href="https://github.com/dotnet/aspnetcore/issues/51468#issuecomment-1783568121" Target="_blank" Typo="Typo.body2" Color="Color.Primary">
+       更多详情
+    </MudLink>
+</MudText>
+
+<br />
+<MudText Typo="Typo.h6" GutterBottom="true">InteractiveAuto</MudText>
+<MudText Typo="Typo.body2">
+   关于如何实现这一目标的讨论可以在这里找到：
+    <MudLink Href="https://github.com/dotnet/aspnetcore/issues/51468#issue-1950424116" Target="_blank" Typo="Typo.body2" Color="Color.Primary">
+       更多详情
+    </MudLink>
+</MudText>

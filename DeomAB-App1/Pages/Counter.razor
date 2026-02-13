@@ -1,0 +1,72 @@
+﻿@page "/counter"
+@inject IDesktopInteropService Desktop
+
+<PageTitle>Counter</PageTitle>
+
+<MudText Typo="Typo.h3" GutterBottom="true">Counter</MudText>
+
+<MudText Class="mb-4">Current count: @currentCount</MudText>
+
+<MudButton Color="Color.Primary" Variant="Variant.Filled" @onclick="IncrementCount">Click me</MudButton>
+
+<MudButton Color="Color.Transparent" Variant="Variant.Filled" @onclick="OpenFileDialog"> “打开文件”对话框</MudButton>
+
+<MudButton Color="Color.Secondary" Variant="Variant.Filled" @onclick="ShowNotification"> 显示通知</MudButton>
+
+@code {
+    private int currentCount = 0;
+
+    private void IncrementCount()
+    {
+        currentCount++;
+    }
+
+
+
+
+    private async Task OpenFileDialog()
+    {
+        // Call desktop interop to show native file open dialog
+        var file = await Desktop.OpenFileDialogAsync(new()
+        {
+            Title = "选择一个文件",
+            Filters = new()
+            {
+                new() { Name = "文本文件", Extensions = new[] { "*.txt", "*.md" } },
+                new() { Name = "所有文件", Extensions = new[] { "*.*" } }
+            }
+        });
+
+        //如果用户没有取消对话框
+        if (file != null)
+        {
+            await Desktop.ShowNotificationAsync(
+                "已选择文件",
+                $"您已选择: {Path.GetFileName(file)}"
+            );
+        }
+
+    }
+
+
+
+
+    /// <summary>
+    /// 显示桌面通知
+    /// </summary>
+    private async Task ShowNotification()
+    {
+        await Desktop.ShowNotificationAsync(
+            "你好，桌面！",
+            "这是本机桌面通知！ 🚀"
+        );
+    }
+
+
+
+
+
+
+
+
+}

@@ -1,0 +1,21 @@
+﻿@inject NavigationManager Navigation
+
+<MudNavMenu>
+
+    <MudDrawerHeader>
+        <MudImage Src="imgs\TokenBrandedJuld.png" Width="160" Height="160" Alt="ARK" Elevation="0" Class="rounded-lg" />
+    </MudDrawerHeader>
+    <MudNavLink Match="NavLinkMatch.All" Icon="@Icons.Material.Filled.Home" OnClick='@(() => Navigation.NavigateTo("/"))' >首页</MudNavLink>
+
+    <MudNavGroup Title="基础指令" Size="Size.Large" Icon="@Icons.Material.Filled.IntegrationInstructions" Expanded="true">
+        <MudNavLink Icon="@Icons.Custom.FileFormats.FileCode" OnClick='@(() => Navigation.NavigateTo("/counter"))' >点击</MudNavLink>
+    </MudNavGroup>
+
+    <MudNavGroup Title="生物指令" Size="Size.Large" Icon="@Icons.Material.Filled.Pets" Expanded="false">
+        <MudNavLink Icon="@Icons.Custom.FileFormats.FileCode" OnClick='@(() => Navigation.NavigateTo("/counter"))' >点击</MudNavLink>
+        <MudNavLink Href="/weather" Icon="@Icons.Material.Filled.CrueltyFree" >表格</MudNavLink>
+    </MudNavGroup>
+
+</MudNavMenu>
+
+
